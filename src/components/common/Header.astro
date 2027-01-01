@@ -1,0 +1,27 @@
+---
+import { siteConfig } from "@/config"
+import { withBase } from "@/lib/utils"
+import Container from "./Container.astro"
+---
+
+<header class="border-b">
+  <Container class="py-4">
+    <nav class="flex items-center justify-between">
+      <a href={withBase("/")} class="font-heading text-lg">
+        {siteConfig.name}
+      </a>
+      <ul class="flex gap-6 text-sm">
+        {siteConfig.nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="text-muted-foreground hover:text-foreground"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </Container>
+</header>

@@ -1,0 +1,27 @@
+---
+import "@/styles/global.css"
+import type { ComponentProps } from "astro/types"
+import SEO from "@/components/head/SEO.astro"
+import Analytics from "@/components/head/Analytics.astro"
+import CookieBanner from "@/components/common/CookieBanner"
+import { analyticsEnabled } from "@/config/analytics"
+import { withBase } from "@/lib/utils"
+
+type Props = ComponentProps<typeof SEO>
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
+    <meta name="generator" content={Astro.generator} />
+    <SEO {...Astro.props} />
+    <Analytics />
+  </head>
+  <body>
+    <slot />
+    {analyticsEnabled && <CookieBanner client:only="react" />}
+  </body>
+</html>

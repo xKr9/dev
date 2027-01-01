@@ -1,0 +1,61 @@
+---
+import { SEO as AstroSEO } from "astro-seo"
+import { siteConfig } from "@/config"
+
+export interface Props {
+  title?: string
+  description?: string
+  image?: string
+  imageAlt?: string
+  type?: "website" | "article"
+  canonical?: string
+  noindex?: boolean
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  image = siteConfig.ogImage,
+  imageAlt = description,
+  type = "website",
+  canonical,
+  noindex = false,
+} = Astro.props
+
+const site = Astro.site!
+const fullTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site).href
+const imageUrl = new URL(image, site).href
+---
+
+<AstroSEO
+  title={title}
+  titleTemplate={`%s | ${siteConfig.name}`}
+  titleDefault={siteConfig.name}
+  description={description}
+  canonical={noindex ? null : canonicalUrl}
+  noindex={noindex}
+  nofollow={noindex}
+  openGraph={{
+    basic: {
+      title: fullTitle,
+      type,
+      image: imageUrl,
+      url: canonicalUrl,
+    },
+    optional: {
+      description,
+      siteName: siteConfig.name,
+      locale: siteConfig.locale,
+    },
+    image: { alt: imageAlt },
+  }}
+  twitter={{
+    card: "summary_large_image",
+    site: siteConfig.twitterHandle || undefined,
+    title: fullTitle,
+    description,
+    image: imageUrl,
+    imageAlt,
+  }}
+/>

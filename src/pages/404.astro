@@ -1,0 +1,14 @@
+---
+import AppLayout from "@/layouts/AppLayout.astro"
+import Container from "@/components/common/Container.astro"
+import { withBase } from "@/lib/utils"
+---
+
+<AppLayout title="Page not found" noindex>
+  <Container>
+    <h1>404</h1>
+    <p>
+      Sorry, that page doesn't exist. <a href={withBase("/")}>Go home</a>
+    </p>
+  </Container>
+</AppLayout>

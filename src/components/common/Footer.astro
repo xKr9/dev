@@ -1,0 +1,14 @@
+---
+import { siteConfig } from "@/config"
+import Container from "./Container.astro"
+
+const year = new Date().getFullYear()
+---
+
+<footer class="border-t">
+  <Container class="py-6 text-sm text-muted-foreground">
+    <p>
+      &copy; {year} {siteConfig.name}
+    </p>
+  </Container>
+</footer>

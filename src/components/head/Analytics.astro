@@ -1,0 +1,8 @@
+---
+import { analyticsEnabled } from "@/config/analytics"
+---
+
+{analyticsEnabled && <script>
+  import { initAnalytics } from "@/lib/analytics"
+  initAnalytics()
+</script>}

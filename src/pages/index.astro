@@ -1,0 +1,31 @@
+---
+import { Icon } from "astro-icon/components"
+import AppLayout from "@/layouts/AppLayout.astro"
+import Container from "@/components/common/Container.astro"
+import { Button } from "@/components/ui/button"
+import { withBase } from "@/lib/utils"
+---
+
+<AppLayout>
+  <Container class="flex flex-col gap-4 py-16">
+    <h1 class="flex items-center gap-3 text-3xl font-semibold">
+      <Icon name="lucide:rocket" class="size-8" />
+      Hello world
+    </h1>
+    <p class="text-muted-foreground">
+      Astro, React, Tailwind and shadcn/ui — ready to build.
+    </p>
+    <div class="flex items-center gap-4">
+      <Button client:load className="w-fit">
+        Button
+      </Button>
+      <a
+        href={withBase("/about")}
+        class="inline-flex items-center gap-1 text-sm underline-offset-4 hover:underline"
+      >
+        About
+        <Icon name="lucide:arrow-right" class="size-4" />
+      </a>
+    </div>
+  </Container>
+</AppLayout>
