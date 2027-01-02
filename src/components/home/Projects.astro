@@ -1,0 +1,20 @@
+---
+import Layer from "@/components/pixel/Layer.astro"
+import SceneCanvas from "@/components/pixel/SceneCanvas.astro"
+import Stage from "@/components/pixel/Stage.astro"
+import ProjectShelf from "@/components/shelf/ProjectShelf"
+import { projects } from "@/config/projects"
+import lamps from "@/assets/pixel/shelf-lamps.png"
+---
+
+<section id="projects" class="wallpaper relative" aria-label="Projects">
+  <div class="frame absolute! inset-x-0 top-0">
+    <Stage rows={130} focus={250}>
+      <Layer image={lamps} />
+      <SceneCanvas scene="lamps" rows={130} />
+    </Stage>
+  </div>
+  <div class="relative z-1 mx-auto box-content max-w-310 px-[clamp(16px,4.2vw,60px)] pt-[clamp(130px,13.5vw,260px)] pb-24">
+    <ProjectShelf projects={projects} client:idle />
+  </div>
+</section>

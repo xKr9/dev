@@ -19,6 +19,18 @@ type Props = ComponentProps<typeof SEO>
     <meta name="generator" content={Astro.generator} />
     <SEO {...Astro.props} />
     <Analytics />
+    {/* Runs before first paint so nothing moves if motion is off. See lib/motion.ts */}
+    <script is:inline>
+      {
+        let motion = null
+        try {
+          motion = localStorage.getItem("motion")
+        } catch {}
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+        document.documentElement.dataset.motion =
+          motion ?? (reduced ? "off" : "on")
+      }
+    </script>
   </head>
   <body>
     <slot />

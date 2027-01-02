@@ -15,8 +15,8 @@ export default function CookieBanner() {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t bg-background p-4">
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 text-sm sm:flex-row">
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t-4 bg-background p-4">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 sm:flex-row">
         <p className="text-muted-foreground">
           We use cookies to improve your experience. See our{" "}
           <a
@@ -27,7 +27,7 @@ export default function CookieBanner() {
           </a>
           .
         </p>
-        <div className="flex gap-2">
+        <div className="flex gap-4">
           <Button variant="outline" onClick={() => respond(false)}>
             Decline
           </Button>

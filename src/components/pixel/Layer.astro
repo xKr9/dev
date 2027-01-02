@@ -1,0 +1,27 @@
+---
+import type { ImageMetadata } from "astro"
+import { cn } from "@/lib/utils"
+
+interface Props {
+  image: ImageMetadata
+  alt?: string
+  /** Set on artwork that is on screen when the page opens */
+  eager?: boolean
+  class?: string
+  style?: string
+}
+
+const { image, alt = "", eager = false, class: className, style } = Astro.props
+---
+
+{/* A plain img: re-encoding would blur the pixels */}
+<img
+  src={image.src}
+  width={image.width}
+  height={image.height}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+  class={cn("layer", className)}
+  style={style}
+/>

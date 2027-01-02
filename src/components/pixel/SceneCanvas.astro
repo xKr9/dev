@@ -1,0 +1,66 @@
+---
+import { cn } from "@/lib/utils"
+import type { SceneName } from "@/lib/scenes"
+
+interface Props {
+  scene: SceneName
+  rows: number
+  class?: string
+}
+
+const { scene, rows, class: className } = Astro.props
+---
+
+<canvas
+  class={cn("layer", className)}
+  data-scene={scene}
+  width="480"
+  height={rows}
+  aria-hidden="true"
+></canvas>
+
+<script>
+  import { motionOn, subscribeMotion } from "@/lib/motion"
+  import { paintScene } from "@/lib/scenes"
+
+  const FRAME_MS = 70 // Chunky on purpose, around 14fps
+  const OPENING = 9 // Seconds in, so the first frame is already busy
+
+  const canvases = document.querySelectorAll<HTMLCanvasElement>("[data-scene]")
+  const visible = new Set<HTMLCanvasElement>()
+  let time = OPENING
+  let last = 0
+  let frame = 0
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const canvas = target as HTMLCanvasElement
+      if (isIntersecting) visible.add(canvas)
+      else visible.delete(canvas)
+    }
+  })
+
+  canvases.forEach((canvas) => {
+    paintScene(canvas, time)
+    observer.observe(canvas)
+  })
+
+  const tick = (now: number) => {
+    const elapsed = now - last
+    if (elapsed > FRAME_MS) {
+      last = now
+      // Skip the gap after a pause or a background tab
+      time += Math.min(elapsed, 250) / 1000
+      visible.forEach((canvas) => paintScene(canvas, time))
+    }
+    frame = requestAnimationFrame(tick)
+  }
+
+  const sync = () => {
+    cancelAnimationFrame(frame)
+    if (motionOn()) frame = requestAnimationFrame(tick)
+  }
+
+  subscribeMotion(sync)
+  sync()
+</script>

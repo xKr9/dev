@@ -1,14 +1,21 @@
 ---
-import AppLayout from "@/layouts/AppLayout.astro"
 import Container from "@/components/common/Container.astro"
+import { buttonVariants } from "@/components/ui/button"
+import AppLayout from "@/layouts/AppLayout.astro"
 import { withBase } from "@/lib/utils"
 ---
 
 <AppLayout title="Page not found" noindex>
-  <Container>
-    <h1>404</h1>
-    <p>
-      Sorry, that page doesn't exist. <a href={withBase("/")}>Go home</a>
-    </p>
+  <Container class="py-20">
+    <h1 class="text-pop font-heading text-[4.5rem] leading-none font-bold">
+      404
+    </h1>
+    <p class="mt-7">Sorry, that page doesn’t exist.</p>
+    <a
+      href={withBase("/")}
+      class={buttonVariants({ size: "lg", className: "mx-1 mt-7" })}
+    >
+      Go home
+    </a>
   </Container>
 </AppLayout>

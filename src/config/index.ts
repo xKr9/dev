@@ -9,8 +9,10 @@ export const siteConfig = {
   twitterHandle: "@dGrad47",
   cookiePolicyUrl: withBase("/privacy"),
   nav: [
-    { label: "Home", href: withBase("/") },
-    { label: "About", href: withBase("/about") },
+    { label: "About", href: withBase("/#about") },
+    { label: "Projects", href: withBase("/#projects") },
+    { label: "Skills", href: withBase("/#skills") },
+    { label: "Contact", href: withBase("/#contact") },
   ],
 }
 

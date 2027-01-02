@@ -1,0 +1,32 @@
+---
+interface Props {
+  title: string
+  text: string
+  /** Row in doodles.png */
+  icon: number
+  /** Highlighter colour */
+  highlight: string
+}
+
+const { title, text, icon, highlight } = Astro.props
+---
+
+<li class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-[clamp(12px,1.5cqw,26px)]">
+  <span
+    class="doodle w-[clamp(88px,8.3cqw,160px)] max-[22.5rem]:w-16"
+    style={{ "--row": icon }}
+    aria-hidden="true"
+  ></span>
+  <div>
+    <h3 class="font-label text-[clamp(1.875rem,2.7cqw,3.125rem)] leading-none text-grape">
+      <span
+        style={{
+          background: `linear-gradient(transparent 55%, var(${highlight}) 55%)`,
+        }}
+      >
+        {title}
+      </span>
+    </h3>
+    <p class="mt-2 text-pretty">{text}</p>
+  </div>
+</li>
