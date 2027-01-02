@@ -47,7 +47,7 @@ export const content = {
       "I got started because I wanted to make things, but I was no good with my hands, so I had to settle for the virtual kind.",
     ],
     notes: [
-      { title: "Making", text: "Upskilling on cybersecurity" },
+      { title: "Currently", text: "Upskilling on cybersecurity" },
       {
         title: "Listening to",
         text: "Nujabes",
