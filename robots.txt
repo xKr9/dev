@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xkr9.github.io/dev/sitemap-index.xml
