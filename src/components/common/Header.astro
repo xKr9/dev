@@ -1,0 +1,32 @@
+---
+import MotionToggle from "./MotionToggle"
+import { siteConfig } from "@/config"
+import { content } from "@/config/content"
+import { withBase } from "@/lib/utils"
+---
+
+<header class="flex flex-wrap items-center gap-x-4 bg-ink px-[clamp(20px,4.2vw,60px)] py-3">
+  <a
+    href={withBase("/")}
+    class="py-1 font-heading text-[1.625rem] font-bold text-peach"
+  >
+    {content.brand}
+  </a>
+  <div class="max-md:ml-auto">
+    <MotionToggle client:idle />
+  </div>
+  <nav aria-label="Main" class="max-md:w-full md:ml-auto">
+    <ul class="flex flex-wrap justify-between gap-x-3 font-label text-[1.5rem] md:gap-x-8 md:text-[1.625rem]">
+      {siteConfig.nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="block py-2 decoration-4 underline-offset-8 hover:text-peach hover:underline"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

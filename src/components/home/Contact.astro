@@ -1,0 +1,82 @@
+---
+import Layer from "@/components/pixel/Layer.astro"
+import SceneCanvas from "@/components/pixel/SceneCanvas.astro"
+import Stage from "@/components/pixel/Stage.astro"
+import { content } from "@/config/content"
+import machine from "@/assets/pixel/vending-machine.png"
+import shack from "@/assets/pixel/stop-shack.png"
+import sky from "@/assets/pixel/stop-sky.png"
+
+const { contact } = content
+const slots = [
+  "top-[17.76%] left-[8.93%]",
+  "top-[17.76%] left-[49.11%]",
+  "top-[42.11%] left-[8.93%]",
+  "top-[42.11%] left-[49.11%]",
+]
+---
+
+<footer id="contact" class="frame bg-night" aria-labelledby="contact-title">
+  <div class="relative z-2 px-[clamp(20px,4.2vw,60px)] pt-11 pb-9 min-[68.75rem]:absolute min-[68.75rem]:top-[5.4cqw] min-[68.75rem]:left-[4.2cqw] min-[68.75rem]:w-[34cqw] min-[68.75rem]:p-0">
+    <h2
+      id="contact-title"
+      class="text-pop font-heading text-[clamp(2.875rem,5.2cqw,6.25rem)] leading-[.98] font-bold [--pop-deep:var(--color-plum)]"
+    >
+      {contact.title[0]}
+      <br />
+      {contact.title[1]}
+    </h2>
+    <p class="mt-6 max-w-[max(27cqw,300px)] text-[clamp(1.25rem,1.6cqw,1.875rem)] leading-[1.45]">
+      {contact.intro}
+    </p>
+  </div>
+
+  <Stage
+    rows={320}
+    focus={402}
+    scale="min(3px, 100cqw / 118)"
+    class="max-[68.75rem]:-mt-[12cqw] max-md:-mt-42"
+  >
+    <Layer image={sky} />
+    <SceneCanvas scene="stopBack" rows={320} />
+    <Layer
+      image={shack}
+      alt="A wooden bus shack at sunset with a bench, a boombox and string lights, and a train crossing a viaduct behind it"
+    />
+    <SceneCanvas scene="stop" rows={320} />
+
+    <div class="@container absolute top-[37.1875%] left-[72.083%] aspect-112/152 w-[23.333%]">
+      <Layer image={machine} />
+      <p class="hum absolute top-[3.3%] left-[8%] flex h-[10%] w-[82%] items-center justify-center font-heading text-[10.5cqw] leading-none font-bold text-blush [text-shadow:0_0_10px_var(--color-hotpink),0_0_26px_var(--color-hotpink)]">
+        {contact.machine}
+      </p>
+      <ul aria-label="Ways to get in touch, and my CV">
+        {contact.links.map((link, i) => {
+          const newTab = link.href.startsWith("http")
+          return (
+            <li class="contents">
+              <a
+                href={link.href}
+                download={link.download}
+                target={newTab ? "_blank" : undefined}
+                rel={newTab ? "noopener noreferrer" : undefined}
+                class:list={[
+                  "absolute h-[24.34%] w-[40.18%] no-underline -outline-offset-3 hover:bg-hotpink/28 hover:outline-3 hover:outline-hotpink focus-visible:bg-hotpink/28",
+                  slots[i],
+                ]}
+              >
+                <span class="absolute inset-x-0 bottom-[2.7%] flex h-[24.3%] items-center justify-center font-label text-[7.6cqw] leading-none">
+                  {link.label}
+                </span>
+                {newTab && <span class="sr-only"> (opens in a new tab)</span>}
+                {link.download && (
+                  <span class="sr-only"> (downloads a PDF)</span>
+                )}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  </Stage>
+</footer>

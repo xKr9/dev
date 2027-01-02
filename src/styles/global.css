@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/dotgothic16/latin-400.css";
+@import "@fontsource/jersey-15/latin-400.css";
+@import "@fontsource-variable/pixelify-sans";
+@import "./pixel.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The palette the pixel art is drawn in. Use these names rather than raw hex. */
+@theme {
+  --color-night: #0d0824;
+  --color-ink: #150c2e;
+  --color-plum: #28164f;
+  --color-grape: #46256f;
+  --color-orchid: #713a90;
+  --color-lilac: #cabfe0;
+  --color-haze: #9a8ab8;
+
+  --color-wine: #8a2f4a;
+  --color-mulberry: #8a2f5a;
+  --color-magenta: #c9407f;
+  --color-rose: #d0588f;
+  --color-hotpink: #ff5f9f;
+  --color-bubblegum: #ff8fb0;
+  --color-blush: #ffb3cf;
+
+  --color-caramel: #c9783c;
+  --color-honey: #f0a848;
+  --color-butter: #ffd36f;
+  --color-peach: #ffcf9a;
+  --color-vanilla: #ffe9bd;
+  --color-cream: #fff6e0;
+
+  --color-mint: #b6f0d8;
+  --color-teal: #3f9a94;
+  --color-pine: #27707a;
+
+  --color-cocoa: #2e1a34;
+  --color-walnut: #4a2a3e;
+  --color-mahogany: #6b3a48;
+  --color-oak: #8c5054;
+  --color-pale-oak: #d19470;
+
+  /* Blocky outline with the corners knocked off. Leave 4px of margin for it. */
+  --shadow-pixel:
+    0 -4px 0 var(--color-ink), 0 4px 0 var(--color-ink),
+    -4px 0 0 var(--color-ink), 4px 0 0 var(--color-ink);
+}
+
+@theme inline {
+  /* sans: body text, label: buttons and small headings, heading: big titles */
+  --font-sans: "DotGothic16", "Courier New", monospace;
+  --font-label: "Jersey 15", "Pixelify Sans Variable", monospace;
+  --font-heading: "Pixelify Sans Variable", monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* shadcn tokens. The site has one look, so there is no separate dark set. */
+:root {
+  color-scheme: dark;
+  --background: var(--color-night);
+  --foreground: var(--color-cream);
+  --card: var(--color-cream);
+  --card-foreground: var(--color-cocoa);
+  --popover: var(--color-plum);
+  --popover-foreground: var(--color-cream);
+  --primary: var(--color-butter);
+  --primary-foreground: var(--color-ink);
+  --secondary: var(--color-cream);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-plum);
+  --muted-foreground: var(--color-lilac);
+  --accent: var(--color-grape);
+  --accent-foreground: var(--color-cream);
+  --destructive: var(--color-bubblegum);
+  --border: var(--color-ink);
+  --input: var(--color-plum);
+  --ring: var(--color-mint);
+  --chart-1: var(--color-butter);
+  --chart-2: var(--color-bubblegum);
+  --chart-3: var(--color-mint);
+  --chart-4: var(--color-peach);
+  --chart-5: var(--color-lilac);
+  --radius: 0rem;
+  --sidebar: var(--color-ink);
+  --sidebar-foreground: var(--color-cream);
+  --sidebar-primary: var(--color-butter);
+  --sidebar-primary-foreground: var(--color-ink);
+  --sidebar-accent: var(--color-grape);
+  --sidebar-accent-foreground: var(--color-cream);
+  --sidebar-border: var(--color-plum);
+  --sidebar-ring: var(--color-mint);
+}
+
+/* Cream surfaces: mint can't be seen on them, so focus rings go purple. */
+@utility paper {
+  --ring: var(--color-orchid);
+  color: var(--color-cocoa);
+}
+
+@utility text-pop {
+  text-shadow:
+    4px 4px 0 var(--color-rose),
+    8px 8px 0 var(--pop-deep, var(--color-grape));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply font-sans;
+  }
+  html[data-motion="on"] {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply overflow-x-clip bg-background text-[1.3125rem] leading-[1.55] text-foreground;
+  }
+  :focus-visible {
+    outline: 4px solid var(--ring);
+    outline-offset: 4px;
+  }
+}

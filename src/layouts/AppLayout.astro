@@ -1,0 +1,27 @@
+---
+import BaseLayout from "./BaseLayout.astro"
+import Header from "@/components/common/Header.astro"
+import Footer from "@/components/common/Footer.astro"
+
+import type { ComponentProps } from "astro/types"
+
+type Props = ComponentProps<typeof BaseLayout>
+---
+
+<BaseLayout {...Astro.props}>
+  <div class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only bg-butter px-5 py-3 font-label text-[1.6875rem] text-ink focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="flex-1 focus-visible:outline-none">
+      <slot />
+    </main>
+    <slot name="footer">
+      <Footer />
+    </slot>
+  </div>
+</BaseLayout>

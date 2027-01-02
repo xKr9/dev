@@ -1,0 +1,16 @@
+---
+import About from "@/components/home/About.astro"
+import Contact from "@/components/home/Contact.astro"
+import Hero from "@/components/home/Hero.astro"
+import Projects from "@/components/home/Projects.astro"
+import Skills from "@/components/home/Skills.astro"
+import AppLayout from "@/layouts/AppLayout.astro"
+---
+
+<AppLayout>
+  <Hero />
+  <About />
+  <Projects />
+  <Skills />
+  <Contact slot="footer" />
+</AppLayout>

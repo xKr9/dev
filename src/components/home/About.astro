@@ -1,0 +1,63 @@
+---
+import MusicPlayer from "./MusicPlayer"
+import Layer from "@/components/pixel/Layer.astro"
+import SceneCanvas from "@/components/pixel/SceneCanvas.astro"
+import Stage from "@/components/pixel/Stage.astro"
+import { Card, CardContent, CardTitle } from "@/components/ui/card"
+import { content } from "@/config/content"
+import city from "@/assets/pixel/sill-city.png"
+import sillArt from "@/assets/pixel/sill.png"
+
+const { about } = content
+---
+
+<section id="about" class="bg-walnut" aria-labelledby="about-title">
+  <div class="frame">
+    {/* Too much text to sit over the window on tablets, so it stacks below that */}
+    <div class="relative z-2 bg-plum px-5 pt-11 pb-9 md:px-[clamp(20px,4.2vw,60px)] md:pt-16 md:pb-11 min-[68.75rem]:absolute min-[68.75rem]:top-[5.4cqw] min-[68.75rem]:left-[8cqw] min-[68.75rem]:w-[53cqw] min-[68.75rem]:bg-transparent min-[68.75rem]:p-0">
+      <h2
+        id="about-title"
+        class="text-pop font-heading text-[clamp(2.875rem,5.6cqw,6.75rem)] leading-none font-bold [--pop-deep:var(--color-plum)]"
+      >
+        {about.title}
+      </h2>
+      {about.paragraphs.map((text) => (
+        <p class="mt-3.5 text-[clamp(1.3125rem,1.55cqw,1.875rem)] leading-normal first-of-type:mt-6.5">
+          {text}
+        </p>
+      ))}
+    </div>
+
+    <Stage
+      rows={300}
+      focus={200}
+      label="A windowsill at night with a sketchbook, a record player, a stack of books and a mug of tea, looking out over a rainy city"
+    >
+      <Layer image={city} class="h-[87.333%]" />
+      <SceneCanvas scene="sillBack" rows={300} />
+      <Layer image={sillArt} />
+      <SceneCanvas scene="sill" rows={300} />
+    </Stage>
+  </div>
+
+  {/* Left out on phones to keep the page short */}
+  <ul class="mx-auto hidden max-w-360 grid-cols-2 gap-7 lg:grid-cols-4 px-[clamp(16px,4.2vw,60px)] pt-6.5 pb-16 md:grid">
+    {about.notes.map((note, i) => (
+      <li class="m-1 flex">
+        <Card variant={i % 2 ? "vanilla" : "default"} className="flex-1">
+          <span
+            class="absolute -top-2 left-1/2 -ml-1.5 size-3 border-b-4 border-mulberry bg-hotpink"
+            aria-hidden="true"
+          />
+          <CardTitle>
+            <h3>{note.title}</h3>
+          </CardTitle>
+          <CardContent>
+            <p>{note.text}</p>
+            {note.song && <MusicPlayer song={note.song} client:visible />}
+          </CardContent>
+        </Card>
+      </li>
+    ))}
+  </ul>
+</section>

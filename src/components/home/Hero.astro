@@ -1,0 +1,52 @@
+---
+import Layer from "@/components/pixel/Layer.astro"
+import SceneCanvas from "@/components/pixel/SceneCanvas.astro"
+import Stage from "@/components/pixel/Stage.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { content } from "@/config/content"
+import clouds from "@/assets/pixel/room-clouds.png"
+import roomArt from "@/assets/pixel/room.png"
+import sky from "@/assets/pixel/room-sky.png"
+import skyline from "@/assets/pixel/room-skyline.png"
+
+const { hero } = content
+---
+
+<section id="top" class="frame" aria-labelledby="hero-title">
+  <div class="relative z-2 px-[clamp(20px,4.2vw,60px)] pt-11 pb-9 lg:absolute lg:top-[7.4cqw] lg:left-[4.2cqw] lg:w-[37cqw] lg:p-0">
+    <h1
+      id="hero-title"
+      class="text-pop font-heading text-[clamp(3.75rem,8.4cqw,10.5rem)] leading-[.92] font-bold"
+    >
+      {hero.title}
+    </h1>
+    <p class="mt-7 max-w-[20em] text-[clamp(1.3125rem,1.7cqw,2rem)] leading-[1.45]">
+      {hero.intro}
+    </p>
+    <a
+      href="#projects"
+      class={buttonVariants({ size: "lg", className: "mx-1 mt-6.5 mb-1" })}
+    >
+      {hero.cta}
+    </a>
+  </div>
+
+  <Stage
+    rows={300}
+    focus={330}
+    label="A cosy pixel art bedroom at sunset, with a desk by the window, string lights, a patchwork bed and a small sleeping dog"
+  >
+    {/* The view, placed behind the window panes */}
+    <div class="absolute top-[10%] left-[52.083%] h-[41.333%] w-[35.417%] overflow-hidden">
+      <Layer image={sky} eager />
+      <div class="drift absolute inset-y-0 left-0 flex w-[400%]">
+        <Layer image={clouds} eager class="static w-1/2" />
+        <Layer image={clouds} eager class="static w-1/2" />
+      </div>
+      <Layer image={skyline} eager />
+    </div>
+    <SceneCanvas scene="roomBack" rows={300} />
+    <Layer image={roomArt} eager />
+    <SceneCanvas scene="room" rows={300} />
+  </Stage>
+</section>
