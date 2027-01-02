@@ -14,7 +14,19 @@ type Props = ComponentProps<typeof SEO>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href={withBase("/favicon-96.png")}
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href={withBase("/favicon.svg")}
+    />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
     <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
     <meta name="generator" content={Astro.generator} />
     <SEO {...Astro.props} />

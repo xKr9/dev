@@ -261,8 +261,29 @@ function stopBack({ dot }: Pen, t: number) {
   }
 }
 
-/** Contact: lights on the shack, a moth, fireflies and music from the boombox */
-function stop({ dot, steam, fairyLights }: Pen, t: number) {
+/** The moving parts of the dog on the bench. The rest of it is in stop-shack.png */
+function dog({ dot }: Pen, t: number) {
+  const wag = t % 7 < 3 ? Math.sin(t * 15) * 0.3 : 0
+  for (let i = 0; i < 9; i++) {
+    const x = 201 - i * (0.4 + wag)
+    const y = 219 - i
+    if (i === 8) dot("#150c2e", x, y, 2)
+    else {
+      dot("#150c2e", x - 1, y, 4)
+      dot(i < 4 ? "#c9783c" : "#e4d3dc", x, y, 2)
+    }
+  }
+
+  if (t % 4.3 < 0.15) {
+    dot("#c9783c", 208, 202, 2)
+    dot("#fff6e0", 214, 202, 2)
+  }
+}
+
+/** Contact: lights on the shack, a moth, fireflies, the dog and music from the boombox */
+function stop(pen: Pen, t: number) {
+  const { dot, steam, fairyLights } = pen
+  dog(pen, t)
   fairyLights(
     Array.from({ length: 23 }, (_, i) => [162 + i * 14, 107 + (i % 2) * 3])
   )
